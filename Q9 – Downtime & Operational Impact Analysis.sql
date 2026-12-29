@@ -2,7 +2,7 @@
   Which production lines record the highest downtime,
   and what are the primary causes of this downtime disrupting operations?
   Is high downtime linked to reduced production efficiency?*/
- 
+ Part 1
 with hole_production_hours as 
  (select sum(production_hours) as total_production_hours, 
  line_id
@@ -43,7 +43,7 @@ case
  from line_downtime_ratio
  order by total_downtime_hours desc;
  
- 
+ Part 2
  with downtime_hours_by_reasons as
  (select sum(downtime_hours) as total_downtime_hours_by_reason, 
  downtime_reason, MD.line_id
@@ -71,7 +71,7 @@ nullif(total_downtime_hours_for_line,0))* 100, 2) as downtime_per_cause_by_reaso
 from downtime_hours_for_line 
 order by downtime_per_cause_by_reason desc);
 
-
+Part 3
 with line_production_efficiency as
   (select  line_id,  product_type, sum(quantity_produced) as total_production,
  sum(production_hours) as total_production_hours,
