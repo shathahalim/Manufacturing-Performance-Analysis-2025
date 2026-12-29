@@ -43,5 +43,5 @@ select total_production, line_id, total_operation_hours,yaer,
  energy_per_unit,total_energy_consumptions,
  production_rank
  from line_production_rank
- where production_rank =1;
+ order by production_rank asc;
  
