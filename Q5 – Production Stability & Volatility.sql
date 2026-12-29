@@ -52,7 +52,8 @@ round(stddev_line_production,2) as stddev_line_production,
 
  
  
- 
+ /*production volatility 
+ from month to month*/
  
  with lines_monthly_Production as
  (select line_id, date_format(production_date, '%Y-%m-01') as month_date,
