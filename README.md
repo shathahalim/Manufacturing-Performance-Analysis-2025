@@ -35,7 +35,7 @@ from production
 where production_date >= '2025-01-01'
 and production_date <'2026-01-01'
 group by  month_date)
-, month_copmareson as ( 
+, month_comparison as ( 
 select total_production, month_date,
 lag(total_production) 
 over(order by month_date ) as previous_month_production
@@ -49,7 +49,7 @@ case when previous_month_production is null then null
  round((total_production - previous_month_production) /
  nullif(previous_month_production,0) * 100 ,2) end
  as production_change_pct 
- from month_copmareson),
+ from month_comparison),
  monthly_growth as
  (select total_production, month_date,
 previous_month_production, production_change, production_change_pct,
@@ -101,36 +101,36 @@ Total production.
 select *
 from production;
 with line_production as (
-select sum(quantity_produced) as total_production , line_id, year(production_date) as yaer,
+select sum(quantity_produced) as total_production , line_id, year(production_date) as year,
 sum(production_hours) as total_operation_hours ,
 count(production_id) as production_operations,
 round(sum(quantity_produced)/count(production_id), 2)
  as Average_production_per_operation, 
- sum(energy_consumption) as total_energy_consumptions
+ sum(energy_consumption) as total_energy_consumption
 from production
 where production_date >= '2025-01-01' and production_date < '2026-01-01'
-group by line_id, yaer),
+group by line_id, year),
 
 total_production_hours as
  (select total_production, line_id, total_operation_hours, production_operations,
- yaer,
- Average_production_per_operation, total_energy_consumptions, round(
+ year,
+ Average_production_per_operation, total_energy_consumption, round(
  total_production/total_operation_hours, 2) as Production_per_hour ,
- total_energy_consumptions / total_production as energy_per_unit
+ total_energy_consumption / total_production as energy_per_unit
  from line_production),
  line_production_rank as(
-select total_production, line_id, total_operation_hours,yaer,
+select total_production, line_id, total_operation_hours,year,
  production_operations,
  Average_production_per_operation,Production_per_hour ,
  energy_per_unit,
- round( total_energy_consumptions,2) as total_energy_consumptions ,
+ round( total_energy_consumption,2) as total_energy_consumption ,
  dense_rank() over (order by Production_per_hour desc) as production_rank
  from total_production_hours)
  
  select total_production, line_id,round(total_operation_hours,2) as total_operation_hours,
- production_operations,yaer,
+ production_operations,year,
  Average_production_per_operation,Production_per_hour,
- energy_per_unit,total_energy_consumptions,
+ energy_per_unit,total_energy_consumption,
  production_rank
  from line_production_rank
  where production_rank =1;
@@ -143,7 +143,7 @@ Which line ranks first in energy efficiency?*/
 
  with line_production as (
 select line_id, sum(quantity_produced) as total_production , 
- sum(energy_consumption) as total_energy_consumptions,
+ sum(energy_consumption) as total_energy_consumption,
  sum(production_hours) as total_operation_hours
  from production
  where production_date >= '2025-01-01' 
@@ -151,16 +151,16 @@ and production_date < '2026-01-01'
 group by line_id),
 
 lines_production_share as
-(select line_id,total_production,total_energy_consumptions,total_operation_hours,
+(select line_id,total_production,total_energy_consumption,total_operation_hours,
 total_production/nullif(total_operation_hours,0) as Production_per_hour ,
- total_energy_consumptions /nullif(total_production,0) as energy_per_unit,
+ total_energy_consumption /nullif(total_production,0) as energy_per_unit,
  total_production/ nullif(sum(total_production) over(),0) *100 as line_production_share
 from line_production)
 
 select line_id,
 round(total_production,2) as total_production ,
 line_production_share,
-round(total_energy_consumptions,2) as total_energy_consumptions,
+round(total_energy_consumption,2) as total_energy_consumption,
 round(total_operation_hours,2) as total_operation_hours,
 round(Production_per_hour,2) as Production_per_hour,
  round(energy_per_unit,2) as energy_per_unit,
@@ -304,9 +304,9 @@ round(total_production,2) as total_production,
  round(total_production_hours,2) as total_production_hours,
  round( Production_per_Hour,2) as Production_per_Hour,
  round(total_energy_consumption,2) as total_energy_consumption,
- round(Energy_per_Unit,3) as Energy_per_Unitd,
+ round(Energy_per_Unit,3) as Energy_per_Unit,
  dense_rank() over(order by Production_per_Hour asc) as Production_per_Hour_Rank ,
- dense_rank() over(order by Energy_per_Unit desc) as Energy_per_Unitd_Rank 
+ dense_rank() over(order by Energy_per_Unit desc) as Energy_per_Unit_Rank 
  from Production_Efficiency 
  order by Production_per_Hour_rank asc;
 
@@ -319,7 +319,7 @@ from production
 where production_date >= '2025-01-01' and production_date < '2026-01-01'
 group by product_type, month_date),
 
-Monthly_production_efficincy as 
+Monthly_production_efficiency as 
  (select product_type, month_date ,total_production, total_energy_consumption, 
  (total_production/ nullif(total_production_hours,0)) as Production_per_Hour,
 (total_energy_consumption /nullif(total_production,0)) as Energy_per_Unit
@@ -332,7 +332,7 @@ dense_rank() over(partition by month_date order by Production_per_Hour desc)
  as Monthly_Production_per_Hour_Rank,
 dense_rank() over(partition by month_date order by Energy_per_Unit asc) 
 as Monthly_Energy_per_Unit_Rank
-from Monthly_production_efficincy)
+from Monthly_production_efficiency)
 
 select product_type ,month_date, 
 round(total_production,2) as  total_production,
