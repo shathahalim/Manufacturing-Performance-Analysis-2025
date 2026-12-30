@@ -1,0 +1,7 @@
+line_id_M,total_production_hours,total_downtime_hours,downtime_events,average_downtime_hours,downtime_ratio,downtime_classification
+3,13695.12,680.25,592,1.15,4.97,low
+5,11153.01,487.59,452,1.08,4.37,low
+1,13649.94,419.55,425,0.99,3.07,low
+2,13761.78,406.11,398,1.02,2.95,low
+4,13901.97,397.66,393,1.01,2.86,low
+6,11123.47,372.68,364,1.02,3.35,low

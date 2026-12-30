@@ -1,0 +1,7 @@
+line_id,total_production,recorded_month,avg_monthly_productions,stddev_line_production,CV_line_production,RR_line_production,MAMC_line_production,production_volatility_rank
+2,8573490,12,714457.50,45951.37,6.432,20.96,6.78,1
+4,7952974,12,662747.83,42358.07,6.391,21.18,8.89,2
+6,5674259,12,472854.92,28597.92,6.048,27.52,6.03,3
+3,7939924,12,661660.33,39985.11,6.043,24.14,7.54,4
+1,8801508,12,733459.00,35588.08,4.852,16.83,6.03,5
+5,5895323,12,491276.92,20153.7,4.102,15.29,5.56,6

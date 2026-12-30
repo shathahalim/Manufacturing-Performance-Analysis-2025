@@ -1,0 +1,4 @@
+product_type,Production_year,total_production,total_production_hours,Production_per_Hour,total_energy_consumption,Energy_per_Unitd,Production_per_Hour_Rank,Energy_per_Unitd_Rank
+Porcelain,2025,4607462,14952.77,308.13,1195026.34,0.259,1,1
+"Floor Tile",2025,17824762,32132.35,554.73,3354017.06,0.188,2,3
+"Wall Tile",2025,22405254,30200.17,741.89,5008429.13,0.224,3,2
