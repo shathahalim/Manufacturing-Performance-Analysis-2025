@@ -1,0 +1,43 @@
+line_id,total_downtime_hours_by_reason,total_downtime_hours_for_line,downtime_reason,downtime_per_cause_by_reason
+3,242.36,680.25,"Mechanical Failure",35.63
+5,134.2,487.59,"Mechanical Failure",27.52
+4,98.74,397.66,"Mechanical Failure",24.83
+6,88.13,372.68,"Mechanical Failure",23.65
+1,95.06,419.55,"Mechanical Failure",22.66
+2,89.79,406.11,Changeover,22.11
+5,106.86,487.59,Changeover,21.92
+2,80.18,406.11,"Mechanical Failure",19.74
+4,76.11,397.66,Changeover,19.14
+1,78.49,419.55,Changeover,18.71
+4,73.68,397.66,"Electrical Failure",18.53
+1,76.94,419.55,"Planned Maintenance",18.34
+6,68.02,372.68,Changeover,18.25
+6,67.28,372.68,"Electrical Failure",18.05
+2,71.47,406.11,"Electrical Failure",17.6
+4,69.88,397.66,"Planned Maintenance",17.57
+5,81.04,487.59,"Electrical Failure",16.62
+3,104.74,680.25,Changeover,15.4
+5,74.05,487.59,"Planned Maintenance",15.19
+1,62.26,419.55,"Electrical Failure",14.84
+6,54.55,372.68,"Planned Maintenance",14.64
+2,58.07,406.11,"Planned Maintenance",14.3
+3,97.13,680.25,"Electrical Failure",14.28
+3,91.26,680.25,"Planned Maintenance",13.42
+1,51.87,419.55,"Raw Material Shortage",12.36
+6,41.23,372.68,"Raw Material Shortage",11.06
+6,37.93,372.68,"Quality Hold",10.18
+2,41,406.11,"Raw Material Shortage",10.1
+2,39.76,406.11,"Quality Hold",9.79
+4,37.7,397.66,"Raw Material Shortage",9.48
+3,58.15,680.25,"Raw Material Shortage",8.55
+5,39.4,487.59,"Quality Hold",8.08
+3,53.4,680.25,"Quality Hold",7.85
+5,35.87,487.59,"Raw Material Shortage",7.36
+1,30.62,419.55,"Quality Hold",7.3
+2,25.84,406.11,Other,6.36
+1,24.31,419.55,Other,5.79
+4,22.09,397.66,"Quality Hold",5.55
+4,19.46,397.66,Other,4.89
+3,33.21,680.25,Other,4.88
+6,15.54,372.68,Other,4.17
+5,16.17,487.59,Other,3.32
